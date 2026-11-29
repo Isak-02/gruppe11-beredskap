@@ -9,11 +9,11 @@ KartKrise er en webløsning for kriseberedskap i Totalforsvaret. Offentlige akt�
 ## Funksjonalitet
 
 **Brukere og innlogging**
-- Registrering av ny bruker (navn, e-post, telefon og passord). Brukeren lagres i tabellen `AspNetUsers` i MariaDB.
+- Registrering av ny bruker (navn, e-post, telefon og passord). Telefon er påkrevd. Brukeren lagres i tabellen `AspNetUsers` i MariaDB.
 - Innlogging og utlogging med ASP.NET Core Identity
 - Glemt passord og tilbakestilling av passord med engangskode
 - Tre roller med ulik tilgang (se [Roller og tilgang](#roller-og-tilgang))
-- Min profil og Innstillinger for innlogget bruker
+- Profilmeny (☰) med Innstillinger for innlogget bruker
 - Menyen viser bare det rollen har tilgang til
 
 **Behov og ressurser**
@@ -21,7 +21,8 @@ KartKrise er en webløsning for kriseberedskap i Totalforsvaret. Offentlige akt�
 - Nedtrekkslistene kan søkes i, og tabellene kan sorteres ved å klikke på kolonnetittelen
 - Listene viser når behovet eller ressursen ble opprettet. Tidsfrist er tatt bort
 - Grense på lastekapasitet, radius og feltet for annen type
-- Endring og sletting av egne ressurser
+- Endring, sletting og pausing av egne ressurser
+- Kontaktpunkt fylles automatisk med opplysninger fra den innloggede brukeren
 - *Mine behov* og *Mine ressurser* viser det brukeren selv har registrert
 - *Alle behov* og *Alle ressurser* for koordinator
 - Validering av påkrevde felt med norske feilmeldinger, både i nettleseren og på serveren
@@ -30,7 +31,8 @@ KartKrise er en webløsning for kriseberedskap i Totalforsvaret. Offentlige akt�
 - Kart med Leaflet og OpenStreetMap
 - Posisjon settes med markør i kartet (Leaflet.Draw), og for behov også med sirkel (radius)
 - Norske tekster i verktøylinjen
-- *Ressurser per fylke* (bare koordinator): velg fylke i lista eller ved å klikke i kartet. Bare tilgjengelige ressurser vises, og lista kan skrives ut
+- Adressesøk via Kartverkets adresse-API ved registrering av behov og ressurser
+- Ressurser vises med egen ressursmarkør på koblingskartet
 - Zoom med musehjulet krever Ctrl eller Cmd, så siden ikke zoomer når hensikten er å bla ned
 - Markører som ligger på samme sted samles i en klynge med antall.
 
@@ -38,15 +40,18 @@ KartKrise er en webløsning for kriseberedskap i Totalforsvaret. Offentlige akt�
 - Kart og lister over åpne behov og ledige ressurser
 - Behov vises med fargekode etter prioritet: rød (høy), oransje (middels) og gul (lav)
 - Fullskjerm og tegnforklaring på kartet
-- Statusflyt for behov: **Ny → Vurderes → Tildelt → Løst**. Ressursen blir *Tildelt* når den kobles, og *Tilgjengelig* igjen når behovet er løst.
+- Velg ett eller flere fylker i listen eller kartet; knappene *Begge*, *Bare behov* og *Bare ressurser* styrer kartvisningen
+- *Finn match* viser ressurser som kan passe til et behov. Flere ressurser kan kobles til samme behov, også senere.
+- *Skriv ut ressurser* skriver ut ressurslisten for valgte fylker
+- Statusflyt for behov: **Ny → Tildelt → Løst**. Ressursen blir *Tildelt* når den kobles, og *Tilgjengelig* igjen når behovet er løst.
 
 ## Roller og tilgang
 
 | Rolle | Hvem | Kan |
 |---|---|---|
 | KriseInnmelder | Offentlig aktør (kommune, politi, brann, helse, Forsvaret o.l.) | Registrere behov og se egne behov |
-| RessursInnmelder | Privatperson, bedrift, frivillig organisasjon | Registrere, endre og slette egne ressurser |
-| Koordinator | Kriseledelsen | Alt over, i tillegg til *Alle behov*, *Alle ressurser*, *Ressurser per fylke* og `/Kobling` |
+| RessursInnmelder | Privatperson, bedrift, frivillig organisasjon | Registrere, endre, slette og sette egne ressurser på pause |
+| Koordinator | Kriseledelsen | Alt over, i tillegg til *Alle behov*, *Alle ressurser* og `/Kobling` |
 
 Ved registrering får man alltid rollen RessursInnmelder. KriseInnmelder og Koordinator opprettes av oss, slik at fremmede ikke kan gi seg selv tilgang til behov og koblinger.
 
@@ -64,9 +69,9 @@ Passordet ligger i `appsettings.Development.json` under `Testbrukere:Passord`. T
 
 ### Slik logger du inn
 
-1. Trykk **Logg inn** øverst til høyre, eller bla ned til innloggingsboksen på forsiden.
+1. Trykk **Logg inn** øverst til høyre.
 2. Skriv inn e-post og passord, og trykk **Logg inn**.
-3. Profilmenyen øverst til høyre viser navn og rolle, og har lenker til *Mine behov* / *Mine ressurser* og **Logg ut**.
+3. Profilmenyen (☰) øverst til høyre viser navn og rolle, og har lenker til *Mine behov* / *Mine ressurser* og **Logg ut**. På mobil vises profilvalgene i navigasjonsmenyen.
 4. Ny bruker: trykk **Opprett bruker** i innloggingsboksen og fyll ut skjemaet.
 5. Glemt passord: trykk **Glemt passord?**. Lenken for nytt passord skrives i loggen (se [Drift](#drift)).
 
@@ -78,10 +83,11 @@ Passordet ligger i `appsettings.Development.json` under `Testbrukere:Passord`. T
 - Entity Framework Core 9 (Pomelo MySQL-provider)
 - MariaDB 11
 - Docker og Docker Compose
-- Leaflet, Leaflet.Draw og OpenStreetMap
+- Leaflet, Leaflet.Draw, Leaflet.markercluster og OpenStreetMap
+- Kartverkets adresse-API
 - Bootstrap
 - xUnit
-- JetBrains Rider og GitHub
+- JetBrains Rider, GitHub og GitHub Actions
 
 ## Prosjektstruktur
 
@@ -96,7 +102,7 @@ gruppe11-beredskap/
 ├── Models/                        View-modeller (Behov, Ressurs, Matching, Account) og statusnavn
 │   ├── Authorization/             RoleNames: KriseInnmelder, RessursInnmelder og Koordinator
 │   └── Entities/                  Behov, Ressurs, Matching, Bruker (tabellene i databasen)
-├── Services/                      IdentitySeeder, ConsoleEmailSender, NorskIdentityErrorDescriber
+├── Services/                      IdentitySeeder, ConsoleEmailSender, NorskIdentityErrorDescriber, Kontaktinfo, BehovRessursTreff, RelativTid
 ├── Views/                         Account, Behov, Ressurs, Matching, Home, Shared
 ├── appsettings.json
 ├── appsettings.Development.json
@@ -105,6 +111,7 @@ gruppe11-beredskap/
 
 gruppe11-beredskap.Tests/          xUnit-tester
 
+.github/workflows/bygg-og-test.yml  GitHub Actions-arbeidsflyt
 compose.yaml                       Docker Compose (app + MariaDB), ligger i rotmappen
 .env.example                       Eksempel på passord og navn til databasen
 ```
@@ -189,7 +196,9 @@ MariaDB i Docker
 ```
 
 - **MVC:** Nettleseren sender GET og POST til en controller. Controlleren validerer view-modellen, bruker et repository til å lese eller lagre, og sender data til et Razor-view.
-- **Kart:** Når man tegner på kartet, lagres posisjon (og eventuell radius) i skjulte felt som sendes med skjemaet. På koblingssiden sendes behov og ressurser til kartet som JSON. På *Ressurser per fylke* brukes posisjonen til å finne hvilket fylke ressursen ligger i (`wwwroot/data/fylker.json`).
+- **Kart:** Når man tegner på kartet, lagres posisjon (og eventuell radius) i skjulte felt som sendes med skjemaet. På koblingssiden sendes behov og ressurser til kartet som JSON.
+- **Kobling:** Posisjonene brukes til å finne hvilke fylker behov og ressurser ligger i, ved hjelp av `wwwroot/data/fylker.json`.
+- **Tjenester:** `KontaktinfoTjeneste` henter brukerens kontaktopplysninger, `BehovRessursTreff` beskriver treff mellom behovs- og ressurstyper, og `RelativTid` formaterer tidspunkt.
 - **Repositories:** Controllerne snakker med interface (`IBehovRepository`, `IRessursRepository`, `IMatchingRepository`), ikke direkte med databasen. Det gjør at testene kan bruke falske repositories.
 - **Identity:** `ApplicationDbContext` arver fra `IdentityDbContext<Bruker>`, slik at brukere og roller lagres i den samme databasen som behov og ressurser. `Bruker` arver fra `IdentityUser` og har i tillegg `Navn`.
 - **Eierskap:** Behov og ressurser lagrer hvem som opprettet dem (`OpprettetAvId`). Det brukes til *Mine*-sidene. Ressurser kan bare endres og slettes av eieren eller en koordinator.
@@ -205,6 +214,7 @@ MariaDB i Docker
 | Roller og tilgang | `[Authorize(Roles = ...)]` på controllerne. Uten riktig rolle får man *Ingen tilgang*. |
 | Eiersjekk | Ressurser kan bare endres og slettes av eieren eller en koordinator |
 | Ingen selvvalgt rolle | Registrering gir alltid RessursInnmelder |
+| Kontaktpunkt | Ved registrering hentes kontaktopplysningene på serveren fra den innloggede brukeren, ikke fra innsendte skjemadata |
 | CSRF-beskyttelse | `[ValidateAntiForgeryToken]` på alle POST-handlinger |
 | XSS-beskyttelse | Razor gjør om tekst før den vises. I kartet brukes `textContent` i stedet for HTML. |
 | SQL-injeksjon | EF Core bruker parametre i alle spørringer |
@@ -219,30 +229,41 @@ Vi har gjennomført enhetstester, systemtester, sikkerhetstester og brukervennli
 
 Enhetstester med xUnit ligger i `gruppe11-beredskap.Tests`. Testene bruker falske repositories, så de trenger ingen database. Kjør dem i Rider eller med `dotnet test`.
 
-| Testklasse | Hva den sjekker | Antall |
-|---|---|---|
-| `BehovControllerTests` | Registrering, *Mine behov* og oversikt av behov, inkludert radius, beskrivelse og hvem som opprettet | 13 |
-| `RessursControllerTests` | Registrering, endring, sletting, oversikt og ressurser per fylke, krav om drivstoff og lastekapasitet | 11 |
-| `BehovViewModelTests` | Validering av radius, posisjon og beskrivelse | 8 |
-| `MatchingControllerTests` | Visning av åpne behov og ledige ressurser, og lagring av koblinger | 5 |
-| `TilgangTests` | Rollekrav på registrering, oversikt, ressurser per fylke og kobling | 8 |
+| Testklasse | Hva den sjekker | Testmetoder | Testtilfeller |
+|---|---|---:|---:|
+| `BehovControllerTests` | Registrering, validering, kontaktpunkt og egne behov | 16 | 16 |
+| `BehovRessursTreffTests` | Treff mellom behovs- og ressurstyper | 7 | 7 |
+| `BehovViewModelTests` | Validering av radius, posisjon og beskrivelse | 7 | 9 |
+| `HomeControllerTests` | Forside og videresending etter rolle | 2 | 4 |
+| `MatchingControllerTests` | Visning, kobling av flere ressurser og løsning av behov | 9 | 9 |
+| `RegistrerBrukerViewModelTests` | Validering av brukerdata og telefon | 2 | 3 |
+| `RelativTidTests` | Relativ og absolutt tidsvisning | 5 | 5 |
+| `RessursControllerTests` | Registrering, endring, sletting, pause, kontaktpunkt og eierskap | 18 | 18 |
+| `RessursViewModelTests` | Validering av lastekapasitet og annen type | 3 | 5 |
+| `TilgangTests` | Rollekrav og tilgang til handlinger | 9 | 9 |
+| **Totalt** | | **78** | **85** |
 
-Siste kjøring (6. november 2026): 45 bestått, 0 feilet.
+De 78 testmetodene gir 85 testtilfeller fordi `[Theory]`-tester kjøres med flere datasett. GitHub Actions (`.github/workflows/bygg-og-test.yml`) gjenoppretter pakker, bygger og kjører testene ved push til `main` og pull requests mot `main`.
 
 ### Systemtest
 
-Gjennomført manuelt med appen kjørende i Docker Compose.
+Testene er gjennomført manuelt.
 
 | # | Scenario | Forventet resultat | Resultat |
 |---|---|---|---|
-| S1 | Registrer ny bruker på forsiden | Brukeren logges inn og finnes i `AspNetUsers` med rollen RessursInnmelder | Godkjent |
+| S1 | Registrer ny bruker fra innloggingssiden | Brukeren logges inn og finnes i `AspNetUsers` med rollen RessursInnmelder | Godkjent |
 | S2 | Logg inn og ut med hver testbruker | Menyen viser riktige valg for rollen | Godkjent |
 | S3 | Registrer ressurs med markør i kartet | Ressursen vises under *Mine ressurser* | Godkjent |
 | S4 | Endre og slett ressursen | Endringen lagres, og ressursen forsvinner etter sletting | Godkjent |
 | S5 | Registrer behov som KriseInnmelder | Behovet vises under *Mine behov* og på `/Kobling` | Godkjent |
-| S6 | Koble behov og ressurs, og marker som løst | Status går Ny → Vurderes → Tildelt → Løst, og ressursen blir ledig igjen | Godkjent |
+| S6 | Koble behov og ressurs, og marker som løst | Status går Ny → Tildelt → Løst, og ressursen blir ledig igjen | Godkjent |
 | S7 | Glemt passord | Lenken skrives i loggen, og nytt passord virker | Godkjent |
-| S8 | Velg fylke på *Ressurser per fylke* | Bare tilgjengelige ressurser i fylket vises, og lista kan skrives ut | Godkjent |
+| S8 | Velg fylke på den gamle siden *Ressurser per fylke* | Bare tilgjengelige ressurser i fylket vises, og lista kan skrives ut | Godkjent |
+| S9 | Velg fylker på koblingssiden | Behov og ressurser i valgte fylker vises | Godkjent |
+| S10 | Bruk *Finn match* på et behov | Ressurser som kan passe til behovet vises | Godkjent |
+| S11 | Koble flere ressurser til et behov | Ressursene blir tildelt behovet | Godkjent |
+| S12 | Sett en ressurs på pause og gjenoppta den | Ressursen blir pauset og deretter tilgjengelig igjen | Godkjent |
+| S13 | Søk etter adresse ved registrering | Valgt adresse setter markøren på kartet | Godkjent |
 
 S8 (6. november 2026, Docker på localhost:8080, innlogget som koordinator): Agder viste de tre tilgjengelige ressursene. Oslo viste ingen. Klikk på fylket i kartet valgte Agder. Skriv ut viste overskrift og tabell, uten meny, kart og filter.
 
@@ -303,6 +324,8 @@ KI ble brukt som hjelp fra idé til koding. All kode er lest og tilpasset av gru
 - Behov kan registreres, men ikke endres eller slettes.
 - Sletting av konto er ikke implementert.
 - Appen sender ikke ekte e-post. Lenker skrives i loggen.
+- Statusen *Vurderes* har ingen knapp i grensesnittet.
+- Adressesøket krever internett.
 
 ## Team
 
@@ -319,6 +342,7 @@ Gruppe 11
 
 - **Innlevering 1 (IS-202):** MVC-app i Docker med skjema, GET/POST og kart. Data ble lagret i minnet.
 - **Innlevering 2:** Lagring i MariaDB, app og database i Docker Compose, innlogging og registrering med Identity, tre roller, endring og sletting av ressurser, kart med verktøylinje og radius, ressurser per fylke, koblingsside med statusflyt, nytt design og 45 enhetstester.
+- **Etter innlevering 2:** Koblingssiden har fått fylkesvalg, trefforslag og støtte for flere ressurser, i tillegg til pause, adressesøk og automatisk kontaktpunkt.
 
 GitHub-lenke: https://github.com/Isak-02/gruppe11-beredskap
 
