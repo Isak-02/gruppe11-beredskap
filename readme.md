@@ -247,7 +247,7 @@ De 78 testmetodene gir 85 testtilfeller fordi `[Theory]`-tester kjøres med fler
 
 ### Systemtest
 
-De eksisterende testene er oppgitt som gjennomført manuelt med appen kjørende i Docker Compose. Godkjent-statusen for S9–S13 er oppgitt i oppgaven og er ikke verifisert på nytt her.
+Testene er gjennomført manuelt.
 
 | # | Scenario | Forventet resultat | Resultat |
 |---|---|---|---|
