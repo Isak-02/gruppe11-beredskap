@@ -254,6 +254,7 @@ else
 @section Scripts {
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script>
+        // Hele Norge som utgangspunkt. Markører og lister filtreres på fylke.
         var map = L.map('map').setView([65, 13], 4);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -383,6 +384,7 @@ else
             return true;
         }
 
+        // Ligger punktet innenfor fylket. Hull i polygonet (indre ringer) teller ikke med.
         function punktIFylke(lng, lat, fylke) {
             var geometri = fylke.geometry;
             if (geometri.type === 'Polygon') {
@@ -494,6 +496,7 @@ else
             oppdater(false);
         }
 
+        // Tegner kartet og listene på nytt ut fra valgte fylker, visning og eventuell match.
         function oppdater(zoomTilFylker) {
             var valgt = valgteIndekser();
             var harFylke = valgt.length > 0;
@@ -663,6 +666,7 @@ else
             window.print();
         });
 
+        // Fylkesgrensene ligger i en lokal fil, ikke i databasen
         fetch('@Url.Content("~/data/fylker.json")')
             .then(function (svar) { return svar.json(); })
             .then(function (data) {

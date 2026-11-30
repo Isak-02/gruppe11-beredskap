@@ -31,6 +31,7 @@ public class MatchingController : Controller
         return View(await ByggModell(new MatchingViewModel()));
     }
 
+    // Kobler valgte ledige ressurser til ett behov som ikke er løst
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Koble(MatchingViewModel model)

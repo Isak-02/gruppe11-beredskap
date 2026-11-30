@@ -22,6 +22,7 @@ public class BehovController : Controller
         _kontaktinfo = kontaktinfo;
     }
 
+    // Viser skjemaet med kontaktpunktet ferdig utfylt fra den innloggede brukeren
     [HttpGet]
     [Authorize(Roles = RoleNames.KanRegistrereBehov)]
     public async Task<IActionResult> Registrer()
@@ -66,6 +67,7 @@ public class BehovController : Controller
         return RedirectToAction(nameof(Mine));
     }
 
+    // Alle behov. Bare koordinatorer.
     [HttpGet]
     [Authorize(Roles = RoleNames.Koordinator)]
     public async Task<IActionResult> Oversikt()
