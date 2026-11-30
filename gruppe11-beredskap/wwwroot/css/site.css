@@ -333,13 +333,6 @@ body {
   margin-bottom: 60px;
 }
 
-.kk-eyebrow {
-  color: #E3D7B8;
-  font-weight: 700;
-  letter-spacing: 2px;
-  font-size: 13px;
-}
-
 .kk-intro h1 {
   font-size: clamp(32px, 4vw, 54px);
   font-weight: 800;
@@ -397,19 +390,9 @@ body {
    KARTKRISE FARGER
    ==================================== */
 
-.kk-red {
-  background: #F6E4DE;
-  color: #B8432F;
-}
-
 .kk-green {
   background: #D5E4D8;
   color: #1E4A38;
-}
-
-.kk-light {
-  background: #E3D7B8;
-  color: #12241C;
 }
 
 
@@ -427,19 +410,9 @@ body {
   margin-top: 15px;
 }
 
-.kk-button-red {
-  background: #B8432F;
-  color: white;
-}
-
 .kk-button-green {
   background: #1E4A38;
   color: white;
-}
-
-.kk-button-light {
-  background: #E3D7B8;
-  color: #12241C;
 }
 
 .kk-button:hover {
@@ -447,7 +420,6 @@ body {
   color: inherit;
 }
 
-.kk-button-red:hover,
 .kk-button-green:hover {
   color: white;
 }
@@ -622,25 +594,6 @@ html {
   margin-bottom: 30px;
 }
 
-.kk-login-icon {
-  width: 62px;
-  height: 62px;
-  border-radius: 18px;
-  background-color: #E7EFE8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  margin: 0 auto 20px;
-}
-
-.kk-login-eyebrow {
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 700;
-  color: #1E4A38;
-}
-
 .kk-login-heading h2 {
   color: #12241C;
   font-size: 29px;
@@ -690,19 +643,6 @@ html {
 .kk-login-footer p {
   color: #5E615C;
   margin-bottom: 5px;
-}
-
-.kk-register-placeholder {
-  color: #1E4A38;
-  font-weight: 600;
-}
-
-.kk-login-notice {
-  text-align: center;
-  color: #5E615C;
-  font-size: 14px;
-  margin-top: 25px;
-  margin-bottom: 0;
 }
 
 @media (max-width: 576px) {
@@ -845,13 +785,8 @@ html {
   border-top: 1px solid #e4e4e0;
 }
 
-.wizard-field + .wizard-field,
-.wizard-split + .wizard-field {
+.wizard-field + .wizard-field {
   margin-top: 0.9rem;
-}
-
-.wizard-felt-under {
-  margin-top: 1.75rem;
 }
 
 .wizard-field .form-label {
@@ -902,7 +837,6 @@ html {
   font-size: 0.875rem;
 }
 
-.wizard-split,
 .wizard-inline {
   display: grid;
   gap: 0.9rem;
@@ -914,29 +848,6 @@ html {
 
 .wizard-inline:not(:has(> :not([hidden]))) {
   display: none;
-}
-
-.wizard-split > .wizard-field {
-  min-width: 0;
-}
-
-.wizard input[type="date"],
-.wizard input[type="time"],
-.wizard input[type="datetime-local"] {
-  min-width: 0;
-  width: 100%;
-  max-width: 100%;
-}
-
-@media (min-width: 768px) {
-  .wizard-split {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-  }
-
-  .wizard-split .wizard-field + .wizard-field {
-    margin-top: 0;
-  }
 }
 
 .wizard-choices {

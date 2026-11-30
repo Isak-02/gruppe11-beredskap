@@ -23,22 +23,6 @@ public class FakeMatchingRepository : IMatchingRepository
         return Task.FromResult(Lagret.ToList());
     }
 
-    public Task<HashSet<int>> GetMatchedeBehovIdsAsync()
-    {
-        return Task.FromResult(Lagret.Select(m => m.BehovId).ToHashSet());
-    }
-
-    public Task<HashSet<int>> GetMatchedeRessursIdsAsync()
-    {
-        return Task.FromResult(Lagret.Select(m => m.RessursId).ToHashSet());
-    }
-
-    public Task DeleteByBehovIdAsync(int behovId)
-    {
-        Lagret.RemoveAll(m => m.BehovId == behovId);
-        return Task.CompletedTask;
-    }
-
     public Task MarkerLostAsync(int behovId)
     {
         foreach (var m in Lagret.Where(m => m.BehovId == behovId && m.LostTidspunkt == null))
