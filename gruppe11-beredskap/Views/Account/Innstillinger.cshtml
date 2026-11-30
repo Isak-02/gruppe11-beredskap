@@ -1,6 +1,7 @@
 
 @{
     ViewData["Title"] = "Innstillinger";
+    // Tre paneler (konto, sikkerhet, språk). Bare ett vises om gangen.
 }
 
 <style>
@@ -99,6 +100,7 @@
     <aside class="settings-sidebar">
         <h2>Innstillinger</h2>
 
+        <!-- Hver knapp peker på et panel via data-panel -->
         <nav class="settings-menu" aria-label="Innstillingsmeny">
             <button type="button" class="active"
                     data-panel="konto" aria-pressed="true">
@@ -123,6 +125,7 @@
             <h2>Kontoinnstillinger</h2>
             <p>Her kan du endre informasjon om kontoen din.</p>
 
+            <!-- Verdiene kommer fra den innloggede brukeren (ViewBag). Feltene kan ikke endres her. -->
             <div class="settings-field">
                 <label for="navn">Navn</label>
                 <input id="navn" value="@ViewBag.Navn" readonly />
@@ -149,6 +152,7 @@
                 <h4>Endre passord</h4>
                 <p>Administrer passord og innloggingssikkerhet.</p>
 
+                <!-- Passord endres via glemt-passord, ikke på denne siden -->
                 <a asp-controller="Account"
                    asp-action="ForgotPassword"
                    class="btn btn-outline-success">
@@ -175,6 +179,7 @@
                     tilgang til kontoen og registreringene dine.
                 </p>
 
+                <!-- Åpner en bekreftelse. Sletting er ikke implementert, så knappen i dialogen er deaktivert. -->
                 <button type="button"
                         class="btn btn-outline-danger"
                         data-bs-toggle="modal"
@@ -230,6 +235,7 @@
             <h2>Språk og utseende</h2>
             <p>Her kan du endre språk og utseende.</p>
 
+            <!-- Valget lagres ikke. Språk er ikke implementert ennå. -->
             <label for="sprakvalg">Språk</label>
             <select id="sprakvalg" class="form-select" enabled>
                 <option>Norsk</option>
@@ -242,6 +248,7 @@
 </div>
 
 <script>
+    // Klikk i menyen: marker knappen som er trykket, og vis panelet med samme id
     document.querySelectorAll(".settings-menu button")
         .forEach(button => {
             button.addEventListener("click", () => {
@@ -254,6 +261,7 @@
                         item.setAttribute("aria-pressed", String(active));
                     });
 
+                // Skjul de andre panelene
                 document.querySelectorAll(".settings-panel")
                     .forEach(panel => {
                         panel.hidden = panel.id !== panelId;

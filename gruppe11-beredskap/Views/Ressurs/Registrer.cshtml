@@ -1,11 +1,13 @@
 @model gruppe11_beredskap.Models.RessursViewModel
 @{
+    // Samme skjema for ny og endring. Id 0 betyr ny ressurs.
     var endrer = Model.Id != 0;
     ViewData["Title"] = endrer ? "Endre ressurs" : "Registrer ressurs";
 }
 
 <h1>@(endrer ? "Endre ressurs" : "Registrer ressurs")</h1>
 
+@* Veiviser i site.js. data-step-required stopper Neste til steget er fylt ut. *@
 <form asp-action="@(endrer ? "Endre" : "Registrer")" method="post" class="wizard" data-wizard>
     <input type="hidden" asp-for="Id" />
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -158,6 +160,8 @@
 
 @section Scripts {
     <script>
+        // Skjuler Annet, drivstoff og lastekapasitet når typen ikke trenger dem.
+        // Samme typer som LeggTilFeltfeil i RessursController.
         function toggleAnnetFelt() {
             var select = document.getElementById("typeRessursSelect");
             var annetSteg = document.getElementById("annetSteg");
@@ -217,6 +221,8 @@
 
         var ressursKart = null;
 
+        // Lages første gang kartsteget vises. invalidateSize fordi panelet var skjult.
+        // Utgangspunktet er Kristiansand.
         function startRessursKart() {
             if (ressursKart) {
                 window.setTimeout(function () { ressursKart.invalidateSize(); }, 0);
@@ -449,6 +455,7 @@
             window.setTimeout(function () { map.invalidateSize(); }, 200);
         }
 
+        // site.js sier fra når et steg vises. Kartet startes først da.
         var skjema = document.querySelector("[data-wizard]");
         skjema.addEventListener("wizard:shown", function (e) {
             if (e.target.querySelector("#map")) startRessursKart();

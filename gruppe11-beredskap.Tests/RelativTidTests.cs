@@ -2,6 +2,7 @@ using gruppe11_beredskap.Services;
 
 namespace gruppe11_beredskap.Tests;
 
+// Sjekker de korte tekstene i RelativTid, fra «nå» til «år siden».
 public class RelativTidTests
 {
     private static readonly DateTime Nå = new(2026, 11, 11, 16, 0, 0, DateTimeKind.Utc);

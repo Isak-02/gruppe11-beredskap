@@ -1,4 +1,5 @@
-﻿(function () {
+﻿// Veiviser for registreringssidene. Ett panel om gangen. Skjulte paneler hoppes over.
+(function () {
     document.querySelectorAll("[data-wizard]").forEach(initWizard);
 
     function initWizard(form) {
@@ -65,6 +66,7 @@
 
             var panel = panels[index];
             if (panel.dataset.wizardSummary === "true") fyllOversikt();
+            // Kartsidene lytter på dette og starter kartet først når steget vises
             panel.dispatchEvent(new CustomEvent("wizard:shown", { bubbles: true }));
 
             if (!moveFocus) return;
@@ -226,6 +228,7 @@
             if (neste >= 0) show(neste, true);
         });
 
+        // Registrer ressurs sender dette når type endres og steg skjules eller vises
         form.addEventListener("wizard:refresh", function () {
             if (panels[index].hidden) {
                 var hopp = nesteSynlige(index, 1);
@@ -311,6 +314,7 @@
             return row;
         }
 
+        // Siste steg. Felt med data-summary, pluss valgt sted fra kartet.
         function fyllOversikt() {
             var list = form.querySelector("[data-wizard-summary-list]");
             if (!list) return;

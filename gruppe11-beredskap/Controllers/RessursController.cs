@@ -22,6 +22,7 @@ public class RessursController : Controller
         _kontaktinfo = kontaktinfo;
     }
 
+    // Viser skjemaet med kontaktpunktet ferdig utfylt fra den innloggede brukeren
     [HttpGet]
     [Authorize(Roles = RoleNames.KanRegistrereRessurs)]
     public async Task<IActionResult> Registrer()
@@ -68,6 +69,7 @@ public class RessursController : Controller
         return RedirectToAction(nameof(Mine));
     }
 
+    // Samme skjema som registrering. Bare eieren eller en koordinator.
     [HttpGet]
     [Authorize(Roles = RoleNames.KanRegistrereRessurs)]
     public async Task<IActionResult> Endre(int id)
@@ -113,6 +115,7 @@ public class RessursController : Controller
         return RedirectToAction(nameof(Mine));
     }
 
+    // Bare eieren eller en koordinator kan slette
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = RoleNames.KanRegistrereRessurs)]
@@ -165,6 +168,7 @@ public class RessursController : Controller
         return RedirectToAction(nameof(Mine));
     }
 
+    // Alle ressurser. Bare koordinatorer.
     [HttpGet]
     [Authorize(Roles = RoleNames.Koordinator)]
     public async Task<IActionResult> Oversikt()
@@ -214,6 +218,8 @@ public class RessursController : Controller
         }).ToList();
     }
 
+    // Drivstoff og lastekapasitet kreves bare for noen typer.
+    // Samme lister som toggleAnnetFelt i Views/Ressurs/Registrer.cshtml.
     private void LeggTilFeltfeil(RessursViewModel model)
     {
         var kjøretøyOgMaskiner = new[]
@@ -257,6 +263,7 @@ public class RessursController : Controller
         }
     }
 
+    // Koordinator kan endre alle. Andre bare det de selv har registrert.
     private bool EierEllerKoordinator(Ressurs ressurs)
     {
         if (User?.IsInRole(RoleNames.Koordinator) == true)

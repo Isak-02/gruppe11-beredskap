@@ -5,6 +5,7 @@
 
 <h1>Registrer behov</h1>
 
+@* Veiviser i site.js. data-step-required stopper Neste til steget er fylt ut. *@
 <form asp-action="Registrer" method="post" class="wizard" data-wizard>
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
@@ -130,6 +131,8 @@
     <script>
         var kart = null;
 
+        // Lages første gang kartsteget vises. invalidateSize fordi panelet var skjult.
+        // Utgangspunktet er Kristiansand.
         function startBehovKart() {
             if (kart) {
                 window.setTimeout(function () { kart.invalidateSize(); }, 0);
@@ -374,6 +377,7 @@
             window.setTimeout(function () { kart.invalidateSize(); }, 200);
         }
 
+        // site.js sier fra når et steg vises. Kartet startes først da.
         var skjema = document.querySelector("[data-wizard]");
         skjema.addEventListener("wizard:shown", function (e) {
             if (e.target.querySelector("#map")) startBehovKart();

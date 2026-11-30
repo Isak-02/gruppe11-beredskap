@@ -2,6 +2,7 @@ using gruppe11_beredskap.Services;
 
 namespace gruppe11_beredskap.Tests;
 
+// Sjekker at type behov treffer riktig type ressurs, samme regler som på koblingssiden.
 public class BehovRessursTreffTests
 {
     [Fact]

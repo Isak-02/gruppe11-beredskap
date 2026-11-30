@@ -33,6 +33,7 @@ public static class RelativTid
         return TilLokal(tidspunkt).ToString("dd.MM.yyyy HH:mm");
     }
 
+    // Tid fra databasen har ofte Kind Unspecified. Den behandles som UTC.
     private static DateTime SomUtc(DateTime tidspunkt)
     {
         return tidspunkt.Kind switch

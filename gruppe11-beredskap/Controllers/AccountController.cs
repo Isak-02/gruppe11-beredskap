@@ -69,6 +69,7 @@ public class AccountController : Controller
         return View(visning);
     }
 
+    // Logger ut og sender brukeren til forsiden
     [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -101,7 +102,7 @@ public class AccountController : Controller
         {
             UserName = model.Epost,
             Email = model.Epost,
-            EmailConfirmed = true,
+            EmailConfirmed = true, // Bekreftes med en gang, siden vi ikke sender ekte e-post
             Navn = model.Navn,
             PhoneNumber = model.Telefon.Trim()
         };
