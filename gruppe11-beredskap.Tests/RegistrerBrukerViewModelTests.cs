@@ -29,6 +29,21 @@ public class RegistrerBrukerViewModelTests
         Assert.Empty(Valider(LagModel()));
     }
 
+    // Sjekker at ulike passord gir riktig valideringsfeil på bekreftelsesfeltet.
+    [Fact]
+    public void UlikePassord_GirFeilmelding()
+    {
+        var model = LagModel();
+        // Endrer bare bekreftelsespassordet, slik at resten av modellen er gyldig.
+        model.BekreftPassord = "AnnetPassord123!";
+
+        // Forventer nøyaktig én feil med riktig felt og feilmelding.
+        var feil = Assert.Single(Valider(model));
+
+        Assert.Contains("BekreftPassord", feil.MemberNames);
+        Assert.Equal("Passordene er ikke like", feil.ErrorMessage);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("   ")]

@@ -38,6 +38,33 @@ public class RelativTidTests
         Assert.Equal("2d siden", tekst);
     }
 
+    // Sjekker at grensen på 60 minutter vises som én time.
+    [Fact]
+    public void SekstiMinutter_ViserEnTime()
+    {
+        var tekst = RelativTid.Tekst(Nå.AddMinutes(-60), Nå);
+
+        Assert.Equal("1t siden", tekst);
+    }
+
+    // Sjekker at grensen på sju dager vises som én uke.
+    [Fact]
+    public void SjuDager_ViserEnUke()
+    {
+        var tekst = RelativTid.Tekst(Nå.AddDays(-7), Nå);
+
+        Assert.Equal("1u siden", tekst);
+    }
+
+    // Sjekker at fremtidige tidspunkt vises som nå, ikke som negativ tid.
+    [Fact]
+    public void FremtidigTidspunkt_ViserNå()
+    {
+        var tekst = RelativTid.Tekst(Nå.AddMinutes(1), Nå);
+
+        Assert.Equal("nå", tekst);
+    }
+
     [Fact]
     public void Absolutt_ViserNorskKlokkeslett()
     {
