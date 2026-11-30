@@ -280,30 +280,11 @@
             }
         });
 
-        function formatDato(value) {
-            var del = (value || "").split("-");
-            if (del.length !== 3) return value || "";
-            return del[2] + "." + del[1] + "." + del[0];
-        }
-
-        function formatTid(value) {
-            if (!value) return "";
-            var date = new Date(value);
-            if (isNaN(date.getTime())) return value;
-            var dag = String(date.getDate()).padStart(2, "0");
-            var mnd = String(date.getMonth() + 1).padStart(2, "0");
-            var tid = String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0");
-            return dag + "." + mnd + "." + date.getFullYear() + " kl. " + tid;
-        }
-
         function lesVerdi(el) {
             if (el.hasAttribute("data-choice-group")) {
                 var valgt = el.querySelector("input:checked");
                 return valgt ? valgt.value.trim() : "";
             }
-            if (el.type === "date") return formatDato(el.value);
-            if (el.type === "time") return (el.value || "").slice(0, 5);
-            if (el.type === "datetime-local") return formatTid(el.value);
             return (el.value || "").trim();
         }
 
