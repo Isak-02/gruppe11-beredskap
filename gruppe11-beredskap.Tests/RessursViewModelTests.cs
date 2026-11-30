@@ -36,6 +36,20 @@ public class RessursViewModelTests
         Assert.Empty(feil);
     }
 
+    // Sjekker at null tonn er under den tillatte nedre grensen.
+    [Fact]
+    public void Lastekapasitet_NullTonn_GirFeilmelding()
+    {
+        var model = LagModel();
+        model.Lastekapasitet = 0m;
+
+        var feil = Valider(model);
+
+        var lastFeil = Assert.Single(feil);
+        Assert.Contains("Lastekapasitet", lastFeil.MemberNames);
+        Assert.Equal("Lastekapasiteten må være mellom 0,01 og 60 tonn", lastFeil.ErrorMessage);
+    }
+
     [Fact]
     public void Lastekapasitet_Over60Tonn_GirFeilmelding()
     {
