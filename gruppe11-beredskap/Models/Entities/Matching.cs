@@ -1,6 +1,7 @@
 namespace gruppe11_beredskap.Models.Entities;
 
-// matching av behov og resurser - admin/kriseleder
+// Databasetabellen for en kobling: ett behov og én ressurs.
+// Koordinatoren oppretter radene fra /Kobling. Flere rader kan peke på samme behov.
 public class Matching
 {
     public int Id { get; set; }

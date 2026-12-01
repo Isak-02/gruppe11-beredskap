@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace gruppe11_beredskap.Models;
 
-//Registrer behov side og eventuelle feilmeldinger
+// Skjemaet for å registrere et behov, med validering og feilmeldinger.
 public class BehovViewModel
 
 {
