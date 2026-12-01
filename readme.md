@@ -257,17 +257,18 @@ Enhetstester med xUnit ligger i `gruppe11-beredskap.Tests`. Testene bruker falsk
 
 | Testklasse | Hva den sjekker | Testmetoder | Testtilfeller |
 |---|---|---:|---:|
+| `AccountViewModelTests` | Validering av innlogging, glemt passord og tilbakestilling av passord | 5 | 5 |
 | `BehovControllerTests` | Registrering, validering, kontaktpunkt og egne behov | 16 | 16 |
 | `BehovRessursTreffTests` | Treff mellom behovs- og ressurstyper | 7 | 7 |
 | `BehovViewModelTests` | Validering av radius, posisjon og beskrivelse | 7 | 9 |
 | `HomeControllerTests` | Forside og videresending etter rolle | 2 | 4 |
 | `MatchingControllerTests` | Visning, kobling av flere ressurser og løsning av behov | 9 | 9 |
-| `RegistrerBrukerViewModelTests` | Validering av brukerdata og telefon | 2 | 3 |
-| `RelativTidTests` | Relativ og absolutt tidsvisning | 5 | 5 |
+| `RegistrerBrukerViewModelTests` | Validering av brukerdata og telefon | 3 | 4 |
+| `RelativTidTests` | Relativ og absolutt tidsvisning | 8 | 8 |
 | `RessursControllerTests` | Registrering, endring, sletting, pause, kontaktpunkt og eierskap | 18 | 18 |
-| `RessursViewModelTests` | Validering av lastekapasitet og annen type | 3 | 5 |
+| `RessursViewModelTests` | Validering av lastekapasitet og annen type | 4 | 6 |
 | `TilgangTests` | Rollekrav og tilgang til handlinger | 9 | 9 |
-| **Totalt** | | *88** | **95** |
+| **Totalt** | | **88** | **95** |
 
 De 88 testmetodene gir 95 testtilfeller fordi `[Theory]`-tester kjøres med flere datasett. GitHub Actions (`.github/workflows/bygg-og-test.yml`) gjenoppretter pakker, bygger og kjører testene ved push til `main` og pull requests mot `main`.
 
@@ -284,14 +285,12 @@ Testene er gjennomført manuelt.
 | S5 | Registrer behov som KriseInnmelder | Behovet vises under *Mine behov* og på `/Kobling` | Godkjent |
 | S6 | Koble behov og ressurs, og marker som løst | Status går Ny → Tildelt → Løst, og ressursen blir ledig igjen | Godkjent |
 | S7 | Glemt passord | Lenken skrives i loggen, og nytt passord virker | Godkjent |
-| S8 | Velg fylke på den gamle siden *Ressurser per fylke* | Bare tilgjengelige ressurser i fylket vises, og lista kan skrives ut | Godkjent |
+| S8 | Åpne den gamle adressen `/Ressurs/PerFylke` som koordinator | Sendes videre til `/Kobling`, der fylkesvalg og utskrift nå ligger | Godkjent |
 | S9 | Velg fylker på koblingssiden | Behov og ressurser i valgte fylker vises | Godkjent |
 | S10 | Bruk *Finn match* på et behov | Ressurser som kan passe til behovet vises | Godkjent |
 | S11 | Koble flere ressurser til et behov | Ressursene blir tildelt behovet | Godkjent |
 | S12 | Sett en ressurs på pause og gjenoppta den | Ressursen blir pauset og deretter tilgjengelig igjen | Godkjent |
 | S13 | Søk etter adresse ved registrering | Valgt adresse setter markøren på kartet | Godkjent |
-
-S8 (6. november 2026, Docker på localhost:8080, innlogget som koordinator): Agder viste de tre tilgjengelige ressursene. Oslo viste ingen. Klikk på fylket i kartet valgte Agder. Skriv ut viste overskrift og tabell, uten meny, kart og filter.
 
 ### Sikkerhetstest
 
@@ -361,17 +360,20 @@ KI ble brukt som hjelp fra idé til koding. All kode er lest og tilpasset av gru
 - Appen sender ikke ekte e-post. Lenker skrives i loggen.
 - Adressesøket krever internett.
 - Tofaktorautentisering er ikke implementert.
+- Språkvalg i Innstillinger er ikke implementert.
 
 ## Team
 
 Gruppe 11
 
-- Noah Falkum
-- Mads André Skjervik Knutsen
-- Emal Mir
-- Vetle Mikael With Nygaard
-- Isak Øgreid Næss
-- Filip Myhren Ormestad
+| GitHub-bruker | Fullt navn |
+|---|---|
+| Isak-02| Isak Øgreid Næss |
+| FilipMyhrenOrmestad | Filip Myhren Ormestad |
+| vetlewnygaard | Vetle Mikael With Nygaard |
+| Emal-Mir | Emal Mir |
+| noahfalkum04 | Noah Falkum |
+| MADSKNUTSEN / madsknutsen | Mads André Skjervik Knutsen |
 
 ## Status
 
