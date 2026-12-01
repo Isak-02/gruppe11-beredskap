@@ -241,9 +241,9 @@ Enhetstester med xUnit ligger i `gruppe11-beredskap.Tests`. Testene bruker falsk
 | `RessursControllerTests` | Registrering, endring, sletting, pause, kontaktpunkt og eierskap | 18 | 18 |
 | `RessursViewModelTests` | Validering av lastekapasitet og annen type | 3 | 5 |
 | `TilgangTests` | Rollekrav og tilgang til handlinger | 9 | 9 |
-| **Totalt** | | **78** | **85** |
+| **Totalt** | | *88** | **95** |
 
-De 78 testmetodene gir 85 testtilfeller fordi `[Theory]`-tester kjøres med flere datasett. GitHub Actions (`.github/workflows/bygg-og-test.yml`) gjenoppretter pakker, bygger og kjører testene ved push til `main` og pull requests mot `main`.
+De 88 testmetodene gir 95 testtilfeller fordi `[Theory]`-tester kjøres med flere datasett. GitHub Actions (`.github/workflows/bygg-og-test.yml`) gjenoppretter pakker, bygger og kjører testene ved push til `main` og pull requests mot `main`.
 
 ### Systemtest
 
