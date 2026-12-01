@@ -49,7 +49,7 @@ KartKrise er en webløsning for kriseberedskap i Totalforsvaret. Offentlige akt�
 
 | Rolle | Hvem | Kan |
 |---|---|---|
-| KriseInnmelder | Offentlig aktør (kommune, politi, brann, helse, Forsvaret o.l.) | Registrere behov og se egne behov |
+| KriseInnmelder | Offentlig aktør (kommune, politi, brannvesen, helse, Forsvaret o.l.) | Registrere behov og se egne behov |
 | RessursInnmelder | Privatperson, bedrift, frivillig organisasjon | Registrere, endre, slette og sette egne ressurser på pause |
 | Koordinator | Kriseledelsen | Alt over, i tillegg til *Alle behov*, *Alle ressurser* og `/Kobling` |
 
@@ -305,6 +305,10 @@ KI ble brukt som hjelp fra idé til koding. All kode er lest og tilpasset av gru
 - Hjelp med dokumentasjon
 - Finne mangler i prosjektet og få tilbakemeldinger
 - Hjelp med å samle markører som ligger oppå hverandre i klynger
+- Lage klasser
+- Oppsett av database
+- Veiledning ved merge conflict
+- Feilsøking: git, Docker, byggefeil og databasefeil.
 
 ### Verktøy
 
@@ -317,6 +321,11 @@ KI ble brukt som hjelp fra idé til koding. All kode er lest og tilpasset av gru
 - «Gi en tilbakemelding på filstruktur, og kom med forslag til hvordan den kan forbedres.»
 - «Vurder prosjektet vårt opp mot oppgavebeskrivelsen på innleveringen.»
 - «Markører som ligger på samme sted på koblingskartet dekker hverandre. Hvordan kan de samles i klynger som viser antallet?»
+- «Hvordan legge til slik at ressurser registreres»
+- «Kan du ta meg gjennom oppsettet av database»
+- «Hvordan ville du lagd [X] klassen?»
+- «Kan du gi tilbakemelding på design?»
+- «Hva kan være passende enhetstester for denne funksjonen?»
 
 ## Kjente begrensninger
 
@@ -324,7 +333,6 @@ KI ble brukt som hjelp fra idé til koding. All kode er lest og tilpasset av gru
 - Behov kan registreres, men ikke endres eller slettes.
 - Sletting av konto er ikke implementert.
 - Appen sender ikke ekte e-post. Lenker skrives i loggen.
-- Statusen *Vurderes* har ingen knapp i grensesnittet.
 - Adressesøket krever internett.
 
 ## Team
