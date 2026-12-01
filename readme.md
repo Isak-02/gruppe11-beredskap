@@ -75,6 +75,32 @@ Passordet ligger i `appsettings.Development.json` under `Testbrukere:Passord`. T
 4. Ny bruker: trykk **Opprett bruker** i innloggingsboksen og fyll ut skjemaet.
 5. Glemt passord: trykk **Glemt passord?**. Lenken for nytt passord skrives i loggen (se [Drift](#drift)).
 
+## Slik bruker du appen
+
+Logg inn med testbrukeren for rollen (se [Testbrukere](#testbrukere)). Menyen øverst viser bare det rollen har tilgang til.
+
+**KriseInnmelder** (`krise@kartkrise.local`)
+1. Trykk **Registrer behov** i menyen.
+2. Fyll ut stegene i veiviseren og trykk **Neste** mellom stegene. Sett posisjon med markør eller sirkel i kartet, eller søk opp en adresse.
+3. Se over oppsummeringen og trykk **Registrer behov**.
+4. Behovet vises under **Mine behov** i profilmenyen (☰).
+
+**RessursInnmelder** (`ressurs@kartkrise.local`)
+1. Trykk **Registrer ressurs** i menyen.
+2. Fyll ut stegene, sett markør i kartet og trykk **Registrer ressurs** til slutt.
+3. Åpne **Mine ressurser** i profilmenyen (☰).
+4. Bruk **Endre**, **Pause** (og **Gjenoppta**) eller **Slett** på ressursen.
+
+**Koordinator** (`koordinator@kartkrise.local`)
+1. Trykk **Kobling** i menyen.
+2. Velg ett eller flere fylker i listen eller ved å klikke i kartet.
+3. Trykk **Finn match** på et behov for å se ressurser som kan passe.
+4. Huk av én eller flere ressurser og trykk **Koble valgt behov og ressurser**. Behovet og ressursene blir *Tildelt*.
+5. Når behovet er løst, trykk **Løst** under *Aktive koblinger*. Ressursene blir *Tilgjengelig* igjen.
+6. Trykk **Skriv ut ressurser** for å skrive ut ressurslisten for valgte fylker.
+
+Koordinator kan også se alt som er registrert under **Alle behov** og **Alle ressurser** i profilmenyen (☰).
+
 ## Teknologistack
 
 - ASP.NET Core MVC (.NET 10) og C#
@@ -334,6 +360,7 @@ KI ble brukt som hjelp fra idé til koding. All kode er lest og tilpasset av gru
 - Sletting av konto er ikke implementert.
 - Appen sender ikke ekte e-post. Lenker skrives i loggen.
 - Adressesøket krever internett.
+- Tofaktorautentisering er ikke implementert.
 
 ## Team
 
