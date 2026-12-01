@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace gruppe11_beredskap.Models;
 
-//melde inn ressurs side og eventeulle feilmeldinger b
+// Skjemaet for å registrere og endre en ressurs, med validering og feilmeldinger.
 public class RessursViewModel
 {
     public int Id { get; set; }

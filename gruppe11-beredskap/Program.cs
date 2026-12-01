@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Controllere og Razor-views.
 builder.Services.AddControllersWithViews();
 
 // Tvinger punktum som desimaltegn (en-US). Nødvendig fordi kartet (JavaScript)
@@ -78,11 +78,11 @@ using (var scope = app.Services.CreateScope())
 
 app.UseRequestLocalization();
 
-// Configure the HTTP request pipeline.
+// Rekkefølgen under er pipeline-en: feilhåndtering, HTTPS, ruting, innlogging og til slutt rutene.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    // HSTS ber nettleseren bruke HTTPS neste gang. Bare utenfor Development.
     app.UseHsts();
 }
 
